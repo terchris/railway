@@ -140,7 +140,10 @@
   left: 0;
   width: 74.18%;
   height: 70.71%;
-  background: var(--ds-color-neutral-surface-tinted);
+  background-color: var(--ds-color-neutral-surface-tinted);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-radius: var(--ds-border-radius-lg);
 }
 

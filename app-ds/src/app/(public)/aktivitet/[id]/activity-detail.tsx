@@ -14,6 +14,7 @@ import { ClockIcon, LocationPinIcon } from "@navikt/aksel-icons"
 
 import type { ActivityDetail } from "@/lib/branches"
 import type { CategoryContent } from "@/lib/category-content"
+import { imageFor } from "@/lib/category-images"
 
 import styles from "./page.module.css"
 
@@ -71,9 +72,14 @@ export function ActivityDetailView({ activity, content }: Props) {
             </div>
 
             <div className={styles.heroMedia}>
-              {/* Placeholder image — same approach as cards. Swap to <img src="">
-                * once activity-specific photos are available. */}
-              <div className={styles.photo} aria-hidden />
+              <div
+                className={styles.photo}
+                role="img"
+                aria-label=""
+                style={{
+                  backgroundImage: `url(${imageFor(activity.globalActivityName)})`,
+                }}
+              />
               {content.quote ? (
                 <Paragraph
                   asChild

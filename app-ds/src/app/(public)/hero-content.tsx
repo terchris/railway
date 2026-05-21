@@ -37,6 +37,7 @@ import {
   audienceFor,
   type Audience,
 } from "@/lib/audience"
+import { imageFor } from "@/lib/category-images"
 import { haversineKm, resolvePlace, type Place } from "@/lib/geo"
 
 import styles from "./page.module.css"
@@ -253,7 +254,14 @@ export function HeroContent({ activities }: Props) {
               {visible.map(({ activity: a, distanceKm }) => (
                 <Card key={a.id}>
                   <CardBlock>
-                    <div className={styles.cardImage} aria-hidden />
+                    <div
+                      className={styles.cardImage}
+                      role="img"
+                      aria-label=""
+                      style={{
+                        backgroundImage: `url(${imageFor(a.globalActivityName)})`,
+                      }}
+                    />
                   </CardBlock>
                   <CardBlock>
                     <div className={styles.cardTags}>
