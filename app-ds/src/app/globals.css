@@ -1,0 +1,46 @@
+html {
+  height: 100%;
+}
+
+/* Brand off-token colors — not in rk-design-tokens. Defined here so individual
+ * section modules don't repeat the literal hex. Prefixed `--rk-` to distinguish
+ * from official `--ds-*` tokens. */
+:root {
+  --rk-color-section-warm: #f7f3ef;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Admin print views: hide chrome and screen-only controls */
+@media print {
+  .admin-screen-nav,
+  .admin-screen-toolbar {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+
+  .print-document {
+    max-width: 100%;
+  }
+
+  body:has(.print-document) main {
+    padding: 8mm !important;
+    max-width: 100% !important;
+  }
+}

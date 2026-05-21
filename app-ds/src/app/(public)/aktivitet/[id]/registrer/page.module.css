@@ -1,0 +1,231 @@
+/* Reuses the same shell structure as the activity-detail page:
+ * white BC tab + beige notch with rounded TL on top, content box below with
+ * rounded TL (TR flat, flows from the notch above). Form lives inside. */
+
+.main {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 64rem;
+  padding: var(--ds-size-4) var(--ds-size-6) var(--ds-size-15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Breadcrumb strip (mirror of the detail page) ===== */
+
+.breadcrumbStrip {
+  display: flex;
+  align-items: stretch;
+}
+
+.breadcrumbs {
+  padding: var(--ds-size-4) var(--ds-size-6);
+}
+
+.beigeNotch {
+  flex-grow: 1;
+  position: relative;
+  background: var(--rk-color-section-warm);
+  border-top-left-radius: var(--ds-border-radius-xl);
+  border-top-right-radius: var(--ds-border-radius-xl);
+}
+
+.beigeNotch::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ds-border-radius-xl) * -1);
+  width: var(--ds-border-radius-xl);
+  height: var(--ds-border-radius-xl);
+  background: var(--rk-color-section-warm);
+}
+
+.beigeNotch::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ds-border-radius-xl) * -1);
+  width: var(--ds-border-radius-xl);
+  height: var(--ds-border-radius-xl);
+  background: var(--ds-color-neutral-surface-default);
+  border-bottom-right-radius: var(--ds-border-radius-xl);
+}
+
+/* ===== Content box ===== */
+
+.contentBox {
+  background: var(--rk-color-section-warm);
+  border-radius: var(--ds-border-radius-xl);
+  border-top-right-radius: 0;
+  padding: var(--ds-size-10);
+}
+
+/* Column proportions from Figma 275:6361:
+ *   left  474/1136 = 41.7%  (heading + description + steps)
+ *   gap    60/1136 =  5.3%
+ *   right 602/1136 = 53.0%  (form fields) */
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-size-6);
+}
+
+@media (min-width: 768px) {
+  .form {
+    grid-template-columns: 474fr 602fr;
+    column-gap: 5.28%;
+    row-gap: var(--ds-size-8);
+  }
+}
+
+/* Left column ----------------------------------------------------------- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-4);
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold) !important;
+}
+
+.paragraph {
+  margin: 0;
+  color: var(--ds-color-text-default);
+}
+
+/* Paragraph's data-weight prop does NOT exist — the digdir Paragraph CSS
+ * derives weight only from `--ds-body-{size}-font-weight` (400 for md).
+ * Override here to make the steps line heavier per Daniel. */
+.steps {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold) !important;
+}
+
+/* Right column — form fields ------------------------------------------- */
+
+/* Inputs are indented inside the right column — from Figma:
+ *   x=101, width=400 within the 602-wide column
+ *   → padding-left/right = 101/602 ≈ 16.78%
+ *   → inputs span the middle ~66.4% of the right column. */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-3);
+  padding-left: 16.78%;
+  padding-right: 16.78%;
+}
+
+/* Submit row spans both columns and centers the button below the form. */
+
+.submitRow {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--ds-size-4);
+}
+
+/* ===== Welcome popup (Figma 281:7158) =====
+ * Dimensions taken directly from Figma metadata:
+ *   container 867 × 472, padding 32 all sides
+ *   close button 48 × 48 at top-right
+ *   heading: 48px Source Sans Pro bold, color #4c1d0e, line-height 1.3
+ *   body:    21px Source Sans Pro medium, color #57110c
+ *   gap between content blocks: 16px (78-62, 158-126, 206-190, 318-302)
+ */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--ds-size-6);
+}
+
+.modal {
+  position: relative;
+  background: var(--rk-color-section-warm);
+  border-radius: 32px;
+  padding: 32px;
+  width: 867px;
+  max-width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.modalClose {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-primary-color-red-base-default);
+  color: var(--ds-color-neutral-surface-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.modalClose:hover {
+  background: var(--ds-color-primary-color-red-base-hover);
+}
+
+.modalClose:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+  outline-offset: 2px;
+}
+
+/* Title: 48px / bold / line-height 1.3 / letter-spacing -1
+ * Color: secondary-color-orange/text-default = #4c1d0e (dark brown). */
+.modalTitle {
+  margin: 0;
+  /* Spacing matches Figma: heading sits 58px below the close-button row top
+   * (32+58=90 from popup top). */
+  margin-top: 58px;
+  margin-bottom: 16px;
+  font-family: var(--font-family, "Source Sans Pro", sans-serif);
+  font-size: 48px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  color: #4c1d0e;
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Body: 21px / medium (500) / color #57110c (primary red text). */
+.modalParagraph {
+  margin: 0;
+  font-size: 21px !important;
+  font-weight: 500 !important;
+  color: #57110c;
+}
+
+.modalUsername {
+  margin: 0;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  color: #57110c;
+}
+
+.modalOutro {
+  margin: 0;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  color: #57110c;
+}

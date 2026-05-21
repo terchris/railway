@@ -1,0 +1,262 @@
+.main {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 64rem;
+  /* Bottom padding (`--ds-size-15`) creates breathing room between the
+   * content box and the footer below. */
+  padding: var(--ds-size-4) var(--ds-size-6) var(--ds-size-15);
+  display: flex;
+  flex-direction: column;
+  /* No gap — breadcrumb strip (beige notch) sits flush against the content
+   * box below it. They're still separate boxes (each with their own rounded
+   * corners) but with no white seam between them. */
+}
+
+/* ===== Breadcrumb strip ===== */
+/* Strip is a transparent flex row — the BC area on the left shows the page
+ * bg (white) through, and the beige notch on the right is a separate
+ * element with its own rounded TL (the visible curve in Figma where the
+ * beige starts after the BC text). */
+
+.breadcrumbStrip {
+  display: flex;
+  align-items: stretch;
+}
+
+.breadcrumbs {
+  padding: var(--ds-size-4) var(--ds-size-6);
+}
+
+.beigeNotch {
+  flex-grow: 1;
+  position: relative;
+  background: var(--rk-color-section-warm);
+  /* Rounded TL is the corner Daniel pointed at — where beige begins after
+   * the BC text. TR rounds the outer page-right corner. Bottom edge stays
+   * flat so the notch flows into the content box below it. */
+  border-top-left-radius: var(--ds-border-radius-xl);
+  border-top-right-radius: var(--ds-border-radius-xl);
+}
+
+/* Reverse corner — two stacked pseudo-elements at the same position (left of
+ * the notch's BL, same size as the radius):
+ *  1. `::before` = solid beige square (the same beige as the notch),
+ *  2. `::after`  = white square with a rounded TR overlaid on top.
+ * The white covers all of the beige except the rounded TR area, which shows
+ * beige and creates a smooth outward curve from the notch's bottom-left into
+ * the breadcrumb area. */
+
+.beigeNotch::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ds-border-radius-xl) * -1);
+  width: var(--ds-border-radius-xl);
+  height: var(--ds-border-radius-xl);
+  background: var(--rk-color-section-warm);
+}
+
+.beigeNotch::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ds-border-radius-xl) * -1);
+  width: var(--ds-border-radius-xl);
+  height: var(--ds-border-radius-xl);
+  background: var(--ds-color-neutral-surface-default);
+  /* Rotated 90° CW — rounded corner moved from TR to BR. */
+  border-bottom-right-radius: var(--ds-border-radius-xl);
+}
+
+/* ===== Content box — separate beige box, all corners rounded except top left and top right ===== */
+
+.contentBox {
+  background: var(--rk-color-section-warm);
+  border-radius: var(--ds-border-radius-xl);
+  /* TR stays flat so the content box flows seamlessly into the beige notch
+   * directly above on the right side. TL is rounded — visible as the curve
+   * just under the breadcrumb area on the left. */
+  border-top-right-radius: 0;
+  padding: var(--ds-size-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-8);
+}
+
+/* ===== Hero (title + paragraphs + photo + quote) ===== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-size-8);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    /* 1:1 columns per Figma — title/paragraph column and photo/quote column
+     * are equal width. */
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.heroBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-4);
+}
+
+/* Sans-serif bold, brand text color. NOT EB Garamond — Daniel called that
+ * out as wrong; the card-detail title sits in the same typographic register
+ * as the rest of the page body. !important needed to win over digdir's
+ * `.ds-heading[data-size=xs]` which has equal specificity but may load
+ * after this rule depending on build order. */
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold) !important;
+}
+
+.descriptionParagraph {
+  margin: 0;
+  color: var(--ds-color-text-default);
+}
+
+/* Container holds photo (top-left) and quote (bottom-right) as overlapping
+ * absolutely-positioned children. Dimensions taken directly from Figma
+ * (node 245:5439, container 581 × 437):
+ *   photo  431 × 309  → 74.18% × 70.71% of container, anchored top-left
+ *   quote  413 × 222  → 71.08% × 50.80% of container, anchored bottom-right
+ * They overlap in the middle-right band; the quote sits above the photo
+ * (z-index: 1) so the overlap area shows green. */
+.heroMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 581 / 437;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 74.18%;
+  height: 70.71%;
+  background-color: var(--ds-color-neutral-surface-tinted);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: var(--ds-border-radius-lg);
+}
+
+.quote {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 71.08%;
+  height: 50.80%;
+  margin: 0;
+  /* Padding from Figma (text body 249:22114 at offset 32/36/10 from the quote
+   * frame), expressed as % of the heroMedia containing block (581 wide):
+   *   top    bumped from 6.20% (≈36px) → 8.00% (≈46px) per Daniel
+   *   right  10/581 = 1.72%
+   *   left   32/581 = 5.51%
+   * Text is top-anchored, NOT vertically centered. */
+  padding: 8.00% 1.72% 0 5.51%;
+  background: #d8e6d4;
+  color: var(--ds-color-text-default);
+  border-top-left-radius: var(--ds-border-radius-lg);
+  border-top-right-radius: var(--ds-border-radius-lg);
+  border-bottom-right-radius: var(--ds-border-radius-lg);
+  z-index: 1;
+  /* Notch cut out of the bottom-left — from Figma boolean operation 245:5443
+   * (subtraction of the "Thumbnail" rect from the main quote rect).
+   *   notch width  149.6 / 413 = 36.20%
+   *   notch height  56.4 / 222 = 25.40%  → top at 74.60%
+   * Sharp 90° corners on the cut; the outer rounded TL/TR/BR survive because
+   * they sit outside the clipped-out region. */
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    36.20% 100%,
+    36.20% 74.60%,
+    0% 74.60%
+  );
+}
+
+/* ===== CTA row ===== */
+
+.ctaRow {
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== Info blocks ===== */
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-2);
+}
+
+.infoHeading {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold) !important;
+}
+
+.bulletList {
+  list-style: disc;
+  margin: 0;
+  padding-left: var(--ds-size-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-1);
+  color: var(--ds-color-text-default);
+}
+
+.metaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-2);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-size-2);
+  color: var(--ds-color-text-default);
+}
+
+/* ===== Contact ===== */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-1);
+}
+
+.contactName {
+  margin: 0;
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-default);
+}
+
+.contactRole {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-body-sm-font-size);
+}
+
+.contactLine {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-body-sm-font-size);
+}
+
+.contactLine a {
+  color: inherit;
+  text-decoration: underline;
+}

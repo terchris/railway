@@ -1,0 +1,336 @@
+.main {
+  margin: 0 auto;
+  display: flex;
+  width: 100%;
+  max-width: 76rem;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--ds-size-4) var(--ds-size-6);
+}
+
+.breadcrumbs {
+  margin-bottom: var(--ds-size-6);
+}
+
+/* ============================================================ Hero block */
+
+.hero {
+  /* Vertical padding 64px ≈ var(--ds-size-15) (60px, closest token);
+   * horizontal padding handled by .main wrapper */
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--ds-size-10);
+  padding: var(--ds-size-15) 0;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    /* Equal 50/50 columns, no gap, per Figma. Text gets internal padding
+     * (var(--ds-size-14) ≈ 56px) so it doesn't sit flush against the image. */
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  /* ~10px between eyebrow and heading per Figma (eyebrow ends at y=348,
+   * heading starts at y=358 inside the left frame). */
+  gap: var(--ds-size-2);
+}
+
+@media (min-width: 768px) {
+  .heroText {
+    padding: 0 var(--ds-size-14);
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-color-text-default);
+}
+
+.heading {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  text-wrap: balance;
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.heroMedia {
+  position: relative;
+  width: 100%;
+}
+
+/* Image proportions and corner radii follow figma-project-nextjs reference:
+ *   aspect-ratio: 642 / 746  ≈ 0.86  (taller than wide)
+ *   border-radius: only the top-right corner is rounded
+ * The cross + dark-square emblem is part of the asset PNG itself — no CSS
+ * overlay is added here. */
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 642 / 746;
+  object-fit: cover;
+  border-radius: 0 calc(var(--ds-border-radius-xl) * 2) 0 0;
+}
+
+/* ============================================================ Search section */
+
+.searchSection {
+  /* Full-bleed background; inner container constrains content width. */
+  background: var(--rk-color-section-warm);
+  padding: var(--ds-size-15) var(--ds-size-6);
+}
+
+@media (min-width: 768px) {
+  .searchSection {
+    padding: var(--ds-size-15) var(--ds-size-22);
+  }
+}
+
+.searchInner {
+  margin: 0 auto;
+  max-width: 76rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-15);
+}
+
+.searchIntro {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  max-width: 60rem;
+}
+
+.searchHeading {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+/* --- Filter row ---
+ * The `.ds-input` styles inside Search.Input / Select hardcode neutral tokens
+ * (border, text, background). They don't respond to `data-color="..."`.
+ * Override the `--dsc-input-*` customization vars at this wrapper to give
+ * the inputs the orange palette the Figma uses for these filter fields. */
+
+.filterRow {
+  display: grid;
+  gap: var(--ds-size-6);
+  grid-template-columns: 1fr;
+
+  /* Border + text + accent → secondary-color-orange palette */
+  --dsc-input-border-color: var(--ds-color-secondary-color-orange-border-strong);
+  --dsc-input-color: var(--ds-color-secondary-color-orange-text-default);
+  --dsc-input-accent-color: var(--ds-color-secondary-color-orange-base-default);
+  --dsc-input-outline-color--hover: var(--ds-color-secondary-color-orange-border-strong);
+}
+
+@media (min-width: 768px) {
+  .filterRow {
+    grid-template-columns: repeat(3, minmax(0, 18.75rem));
+  }
+}
+
+/* Border-radius isn't a `--dsc-input-*` var — `.ds-input` sets it directly,
+ * so target the rendered class to override. Figma uses 12px (= --ds-border-radius-xl). */
+.filterRow :global(.ds-input) {
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.emptyState {
+  margin: 0;
+  padding: var(--ds-size-8) 0;
+  text-align: center;
+  font-size: var(--ds-body-md-font-size);
+  color: var(--ds-color-neutral-text-subtle);
+}
+
+.fallbackNote {
+  margin: 0;
+  padding: var(--ds-size-3) var(--ds-size-4);
+  background: var(--ds-color-neutral-surface-tinted);
+  border-radius: var(--ds-border-radius-md);
+  font-size: var(--ds-body-sm-font-size);
+  color: var(--ds-color-neutral-text-default);
+}
+
+.capNote {
+  margin: 0;
+  text-align: center;
+  font-size: var(--ds-body-sm-font-size);
+  color: var(--ds-color-neutral-text-subtle);
+}
+
+.metaBranch {
+  font-size: var(--ds-body-sm-font-size);
+  color: var(--ds-color-neutral-text-subtle);
+}
+
+/** Distance "pill" — small chip-like label next to the location row. Uses the
+ * orange palette token to echo the filter inputs and signal it's a derived
+ * value (not part of the branch's own metadata). */
+.distancePill {
+  display: inline-block;
+  padding: 0 var(--ds-size-2);
+  border-radius: var(--ds-border-radius-full);
+  background: var(--ds-color-secondary-color-orange-surface-tinted);
+  color: var(--ds-color-secondary-color-orange-text-default);
+  font-size: var(--ds-body-sm-font-size);
+  line-height: 1.6;
+}
+
+/* --- Card grid --- */
+
+.cardGrid {
+  display: grid;
+  gap: var(--ds-size-6);
+  grid-template-columns: 1fr;
+  /* `stretch` is the grid default, but we make it explicit because the rest of
+   * the equal-height rules below depend on every Card filling its grid cell. */
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 25rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, minmax(0, 25rem));
+  }
+}
+
+/* Equal-height cards: every card fills its grid cell, becomes a flex column,
+ * and pushes its last CardBlock (the footer) to the bottom. Combined with the
+ * title clamp below, two cards in the same row always have identical heights
+ * regardless of whether one title wraps to 2 lines and the other doesn't.
+ *
+ * `--dsc-card-block-border-width: 0` removes the horizontal divider that the
+ * design system draws between adjacent CardBlocks via `::before` pseudo-
+ * elements. Figma doesn't show those lines and Daniel doesn't want them. */
+.cardGrid :global(.ds-card) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  --dsc-card-block-border-width: 0;
+  /* Card outer border uses the neutral palette regardless of the page's
+   * brand-red color context, per Figma. Tags/button inside still pick up
+   * the red palette — only the border is neutralised. */
+  --dsc-card-border-color: var(--ds-color-neutral-border-subtle);
+}
+
+.cardGrid :global(.ds-card) > *:last-child {
+  margin-top: auto;
+}
+
+/* The first CardBlock holds the image — strip its padding so the image goes
+ * full-bleed (the Card's own `overflow: clip` + `border-radius` rounds the top
+ * corners automatically). The design system already auto-zeros padding when a
+ * block contains only `<img>`/`<figure>`/`<video>`, but we use a `<div>`
+ * placeholder, so we do it manually for the first block. */
+.cardGrid :global(.ds-card__block):first-child {
+  padding: 0;
+}
+
+.cardImage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--ds-color-neutral-surface-tinted);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-size-2);
+  margin-bottom: var(--ds-size-3);
+}
+
+/* Title clamps to 2 lines; min-height reserves that same 2-line space so
+ * 1-line titles don't make their cards shorter than 2-line ones. The
+ * line-height is locked to 1.3 to make the math predictable. Uses the page
+ * body font (Source Sans 3) — Daniel confirmed the card heading is NOT the
+ * EB Garamond serif used in the page H1. */
+.cardTitle {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.3em * 2);
+}
+
+.cardBody {
+  margin: 0 0 var(--ds-size-4) 0;
+  color: var(--ds-color-neutral-text-default);
+}
+
+.cardMeta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-2);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-size-2);
+  font-size: var(--ds-body-sm-font-size);
+  color: var(--ds-color-neutral-text-default);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-size-3);
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-10);
+  height: var(--ds-size-10);
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-neutral-text-default);
+  border-radius: var(--ds-border-radius-full);
+  cursor: pointer;
+  /* Aksel only ships a horizontal ellipsis; rotate to vertical to match Figma. */
+  transform: rotate(90deg);
+}
+
+.menuButton:hover {
+  background: var(--ds-color-surface-hover);
+}
+
+.menuButton:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+  outline-offset: 2px;
+}
+
+/* --- Pagination --- */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+}
