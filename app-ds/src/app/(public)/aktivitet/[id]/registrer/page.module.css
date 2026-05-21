@@ -1,0 +1,130 @@
+/* Reuses the same shell structure as the activity-detail page:
+ * white BC tab + beige notch with rounded TL on top, content box below with
+ * rounded TL (TR flat, flows from the notch above). Form lives inside. */
+
+.main {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 64rem;
+  padding: var(--ds-size-4) var(--ds-size-6) var(--ds-size-15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Breadcrumb strip (mirror of the detail page) ===== */
+
+.breadcrumbStrip {
+  display: flex;
+  align-items: stretch;
+}
+
+.breadcrumbs {
+  padding: var(--ds-size-4) var(--ds-size-6);
+}
+
+.beigeNotch {
+  flex-grow: 1;
+  position: relative;
+  background: var(--rk-color-section-warm);
+  border-top-left-radius: var(--ds-border-radius-xl);
+  border-top-right-radius: var(--ds-border-radius-xl);
+}
+
+.beigeNotch::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ds-border-radius-xl) * -1);
+  width: var(--ds-border-radius-xl);
+  height: var(--ds-border-radius-xl);
+  background: var(--rk-color-section-warm);
+}
+
+.beigeNotch::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ds-border-radius-xl) * -1);
+  width: var(--ds-border-radius-xl);
+  height: var(--ds-border-radius-xl);
+  background: var(--ds-color-neutral-surface-default);
+  border-bottom-right-radius: var(--ds-border-radius-xl);
+}
+
+/* ===== Content box ===== */
+
+.contentBox {
+  background: var(--rk-color-section-warm);
+  border-radius: var(--ds-border-radius-xl);
+  border-top-right-radius: 0;
+  padding: var(--ds-size-10);
+}
+
+/* Column proportions from Figma 275:6361:
+ *   left  474/1136 = 41.7%  (heading + description + steps)
+ *   gap    60/1136 =  5.3%
+ *   right 602/1136 = 53.0%  (form fields) */
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-size-6);
+}
+
+@media (min-width: 768px) {
+  .form {
+    grid-template-columns: 474fr 602fr;
+    column-gap: 5.28%;
+    row-gap: var(--ds-size-8);
+  }
+}
+
+/* Left column ----------------------------------------------------------- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-4);
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold) !important;
+}
+
+.paragraph {
+  margin: 0;
+  color: var(--ds-color-text-default);
+}
+
+/* Paragraph's data-weight prop does NOT exist — the digdir Paragraph CSS
+ * derives weight only from `--ds-body-{size}-font-weight` (400 for md).
+ * Override here to make the steps line heavier per Daniel. */
+.steps {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-semibold) !important;
+}
+
+/* Right column — form fields ------------------------------------------- */
+
+/* Inputs are indented inside the right column — from Figma:
+ *   x=101, width=400 within the 602-wide column
+ *   → padding-left/right = 101/602 ≈ 16.78%
+ *   → inputs span the middle ~66.4% of the right column. */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-3);
+  padding-left: 16.78%;
+  padding-right: 16.78%;
+}
+
+/* Submit row spans both columns and centers the button below the form. */
+
+.submitRow {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--ds-size-4);
+}
