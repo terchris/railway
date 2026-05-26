@@ -256,6 +256,7 @@ A few non-obvious shape decisions you'll hit when querying or seeding:
 
 ## Related
 
+- [Architecture](architecture.md) — platform context for CRM export via the Integration API
 - [API surface](api-surface.md) — which routes and RPCs touch which tables
 - [PostgreSQL roles](postgres-roles.md) — `railway_owner` ownership, `anon` / `authenticated` posture, why all RLS policies target `TO anon`
 - [`db/README.md`](https://github.com/terchris/railway/blob/main/db/README.md) — operational notes on running the bundle against UIS

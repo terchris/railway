@@ -28,4 +28,4 @@ Du logger inn på `/admin` for å se påmeldte, redigere aktiviteter, evaluering
 
 - **Spørsmål om innholdet på skjemaet** (aktiviteter, evalueringsspørsmål, medlemskap): kontakt din lokale Røde Kors-administrator.
 - **Tekniske problemer** (siden laster ikke, feilmelding på sending, innlogging fungerer ikke): be administratoren videresende til ansvarlig utvikler. Lenke til feilsøkingsdokumentasjon ligger nederst på hver guide.
-- **Utviklere som setter opp eller endrer Railway**: se [Bidragsytere](../contributors/).
+- **Utviklere som setter opp eller endrer Railway**: se [Bidragsytere](../contributors/index.md).

@@ -19,7 +19,7 @@ const config: Config = {
   projectName: GITHUB_REPO,
   trailingSlash: false,
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
 
   favicon: 'img/favicon.svg',
 
@@ -101,6 +101,11 @@ const config: Config = {
           label: 'Blog',
           position: 'left',
         },
+        {
+          href: `https://github.com/${GITHUB_ORG}/${GITHUB_REPO}`,
+          label: 'GitHub',
+          position: 'right',
+        },
       ],
     },
     footer: {
@@ -121,6 +126,10 @@ const config: Config = {
             {
               label: 'Blog',
               to: '/blog',
+            },
+            {
+              label: 'GitHub',
+              href: `https://github.com/${GITHUB_ORG}/${GITHUB_REPO}`,
             },
           ],
         },

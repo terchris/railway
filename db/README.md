@@ -38,9 +38,21 @@ PostgREST `db-uri` and internal listener details are **UIS configuration**, not 
 
 After schema exists: load **`terchris/sample-data/01…05*.sql`** in order per that folder’s README. Never load Craft **`railway--*.sql`** into this database.
 
+## Patches on an existing database
+
+Numbered files (`01–05`) are the source of truth for **new** databases. For a running DB, re-apply only the changed artefact (functions are `CREATE OR REPLACE`):
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/04-rpcs-and-views.sql
+# or a focused patch:
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/20260520-admin-capability-implies-all.sql
+```
+
+(`DATABASE_URL` is UIS-side — not used by the Next.js app.)
+
 ## Optional follow-up
 
-Add **`db/migrations/`** or one concatenated **`schema.sql`** when you want UIS to apply a single artefact instead of numbered files.
+**`db/migrations/`** holds small follow-up SQL when you do not want to re-run all of `04`. A single concatenated **`schema.sql`** remains optional for UIS.
 
 ## References
 

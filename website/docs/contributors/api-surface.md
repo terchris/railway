@@ -41,6 +41,16 @@ In order:
 
 Mapping PostgREST error codes back to user-facing messages happens in [`src/lib/public-form/errors.ts`](https://github.com/terchris/railway/blob/main/src/lib/public-form/errors.ts).
 
+#### The honeypot (gate 4) in detail
+
+A **honeypot** is a decoy form field that is hidden from people but left visible in the DOM for naive spam bots. Bots tend to fill in every field they find; a human never sees this one. So any submission that arrives with the decoy filled is treated as spam and silently discarded.
+
+- **The field name** comes from `honeypotField()` ([`src/components/form/persist.ts`](https://github.com/terchris/railway/blob/main/src/components/form/persist.ts)): it returns `NEXT_PUBLIC_HONEYPOT_FIELD_NAME` if set, otherwise defaults to **`billing_email`** — a plausible, tempting name unrelated to the real form. The *same* helper is imported by both the form and the API route, so the rendered field name and the server-side check can never drift apart.
+- **Hidden, not absent.** The form ([`registration-form.tsx`](https://github.com/terchris/railway/blob/main/src/components/form/registration-form.tsx)) renders the input inside an `aria-hidden` wrapper with `tabIndex={-1}` and `autoComplete="off"`, hidden via CSS (`position: absolute; left: -2000px; 1×1px; opacity: 0`). It is deliberately **not** `display: none`, because some bots skip truly hidden inputs. Keyboard and screen-reader users never reach it.
+- **The check.** On `POST /api/registrations`, if the honeypot field holds any value the route logs `log_event` (`category: 'honeypot'`, `alert: true`) and returns **HTTP 200 with `redirect: /thank-you` — without creating a registration**. The bot sees a normal success and cannot tell it was rejected; the alert surfaces in the admin app-log (visible to the `app_log:read` capability).
+
+**Why `NEXT_PUBLIC_`?** The field name has to be present in the browser-rendered form, so it is not a secret. Set `NEXT_PUBLIC_HONEYPOT_FIELD_NAME` to rotate the name if spammers learn the default. Note this honeypot and the origin check (gate 2) are the **only** spam defenses on the public submit — there is no captcha or rate limit.
+
 ## PostgREST surface
 
 The Next app talks to a single PostgREST instance over HTTP. Configuration:
