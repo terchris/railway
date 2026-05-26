@@ -25,10 +25,10 @@ set search_path = railway, public;
 -- ╔══════════════════════════════════════════════════════════════════════╗
 -- ║  has_capability(text) — RLS helper                                   ║
 -- ╚══════════════════════════════════════════════════════════════════════╝
--- 08-auth.md "How RLS reads capabilities" verbatim. Reads the JWT
--- capabilities claim PostgREST puts into request.jwt.claims.
--- The trailing `, true` argument to current_setting makes it return NULL
--- (instead of erroring) when no JWT is present — anon paths are safe.
+-- 08-auth.md "How RLS reads capabilities". Reads the JWT capabilities claim
+-- PostgREST puts into request.jwt.claims. Capability `admin` in the array
+-- implies every other cap (same rule as auth.effective_user_capabilities).
+-- The trailing `, true` on current_setting returns NULL when no JWT is present.
 
 create or replace function railway.has_capability(cap text)
 returns boolean
@@ -38,7 +38,7 @@ as $$
   select coalesce(
     (
       current_setting('request.jwt.claims', true)::jsonb -> 'capabilities'
-    ) ? cap,
+    ) ?| array[cap, 'admin'],
     false
   );
 $$;
@@ -287,22 +287,32 @@ alter function railway.submit_registration(jsonb) owner to railway_owner;
 
 
 -- ╔══════════════════════════════════════════════════════════════════════╗
--- ║  app_log_alert_count() — anonymous health check                      ║
+-- ║  app_log_alert_count() — health check + admin dashboard metric       ║
 -- ╚══════════════════════════════════════════════════════════════════════╝
--- 04-postgrest-api.md "Health check" verbatim.
+-- 04-postgrest-api.md "Health check" for anon; Oversikt uses the same RPC
+-- under authenticated. anon always gets the count; authenticated needs
+-- app_log:read (admin capability satisfies via has_capability).
 
 create or replace function railway.app_log_alert_count()
 returns int
-language sql
+language plpgsql
 stable
 security definer
 set search_path = railway, pg_temp
 as $$
-  select count(*)::int from railway.app_log where alert;
+begin
+  if current_setting('request.jwt.claims', true) is not null
+     and current_setting('request.jwt.claims', true)::jsonb ->> 'role' = 'authenticated'
+     and not railway.has_capability('app_log:read')
+  then
+    return 0;
+  end if;
+  return (select count(*)::int from railway.app_log where alert);
+end;
 $$;
 
 revoke all on function railway.app_log_alert_count() from public;
-grant  execute on function railway.app_log_alert_count() to anon;
+grant  execute on function railway.app_log_alert_count() to anon, authenticated;
 alter  function railway.app_log_alert_count() owner to railway_owner;
 
 

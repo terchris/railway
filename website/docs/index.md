@@ -17,6 +17,6 @@ Verktøy for **frivilligregistrering** for Oslo Røde Kors. Sluttbrukerne er vol
 
 ## Om denne dokumentasjonen
 
-[Brukerguider](users/) er på norsk og er skrevet for sluttbrukere — frivillige som melder seg, og staben som tar imot. [Bidragsytere](contributors/) og [AI-utvikler](ai-developer/) er på engelsk og dekker hvordan koden er bygget opp, hvordan databasen er strukturert, og hvordan du kan bidra med endringer.
+[Brukerguider](users/index.md) er på norsk og er skrevet for sluttbrukere — frivillige som melder seg, og staben som tar imot. [Bidragsytere](contributors/index.md) og [AI-utvikler](ai-developer/README.md) er på engelsk og dekker hvordan koden er bygget opp, hvordan databasen er strukturert, og hvordan du kan bidra med endringer.
 
 Se [Velkommen-siden](getting-started.md) for en lengre introduksjon med video.
